@@ -1,5 +1,5 @@
 '''
-   ╒══════════════════╕ ╓─ ──── ─ ──══── ─ ────── ─ ────── ─ ──══── ─ ──── ─┐ 
+   ╒══════════════════╕ ╓─ ──── ─ ──══── ─ ────── ─ ────── ─ ──══── ─ ──── ─┐
  ┌─┤▌  RELEASE INFO  ▐├─╜ ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ └┐
  █ ╘══════════════════╛                                                      █
  █   [ Filename ................................................ prep.py ]   █
@@ -7,11 +7,12 @@
  █                                                                           █
  █             [ Written by ........................... telsak ]             █
  █             [ Created date ................... Dec 05, 2025 ]             █
- █             [ Updated date ................... Dec 06, 2025 ]             █
+ █             [ Updated date ................... Dec 03, 2026 ]             █
  └┐ ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄ ┌┘
   └ ──── ─ ──══── ─ ────── ─ ───── ─ ──══── ─ ──── ─ ────── ─ ──══── ─ ──── ┘
 '''
 import requests
+import argparse
 import sys, time
 from datetime import datetime
 from pathlib import Path
@@ -27,7 +28,7 @@ def get_user_cookie():
       else:
         raise FileNotFoundError
     except Exception:
-      print('No session cookie!\Cannot access Advent of Code without it!')
+      print('No session cookie!\nCannot access Advent of Code without it!')
       sys.exit()
 
 def get_input_files(date, aoc_dir):
@@ -117,13 +118,21 @@ def populate_template_for_day(date, title, aoc_dir):
 #------------------------------------------------------------------------------
 aoc_dir = Path.home() / 'programming' / 'python' / 'adventofcode'
 
-day_input_exists = get_input_files(datetime.now(), aoc_dir)
+parser = argparse.ArgumentParser(description='AoC new day prepscript')
+parser.add_argument('-d', '--day', type=int, choices=range(1, 26),
+                    metavar='DAY', help='day to prep (1-25), defaults to today')
+args = parser.parse_args()
+
+date = datetime.now()
+if args.day:
+  date = date.replace(day=args.day)
+
+day_input_exists = get_input_files(date, aoc_dir)
 
 time.sleep(15)
 
-title = get_todays_puzzle_title(datetime.now())
-populate_template_for_day(datetime.now(), title, aoc_dir)
+title = get_todays_puzzle_title(date)
+populate_template_for_day(date, title, aoc_dir)
 
 print('Done')
 #------------------------------------------------------------------------------
-
