@@ -10,7 +10,7 @@
  █                                                                           █
  █             [ Written by ........................... telsak ]             █
  █             [ Created date .................... Dec 1, 2026 ]             █
- █             [ Solved date .................... Dec ##, 2026 ]             █
+ █             [ Solved date .................... Dec 03, 2026 ]             █
  └┐ ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄ ┌┘
   └ ──── ─ ──══── ─ ────── ─ ───── ─ ──══── ─ ──── ─ ────── ─ ──══── ─ ──── ┘
 '''
@@ -34,7 +34,16 @@ def part_one(indata):
 
 def part_two(indata):
   # do stuff again
-  return
+  num_array = [int(line) for line in indata]
+  a = {num_array[0]: 1}
+  for e in num_array:
+    if e in a:
+      a[e] += 1
+    else:
+      a |= {e: 1}
+
+  commons = [k for k, _ in sorted(a.items(), key=lambda item: item[1])][:3]
+  return commons[0] * commons[1] * commons[2]
 
 full_or_not = '--full' not in sys.argv
 data = get_data(full_or_not)
