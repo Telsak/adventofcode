@@ -39,8 +39,26 @@ def part_one(indata):
   return num_squares
 
 def part_two(indata):
-  # do stuff again
-  return
+  # can reuse most of p1 solve, just add in a step inside the (s, stop) range
+  # to also do a size steps offsets on y,x.
+  size = len(indata)
+  #print(f'{size}, {len(indata[0])}')
+  num_squares = 0
+  for y, row in enumerate(indata):
+    for x, col in enumerate(indata[y]):
+      if x < size - 1 and y < size - 1:
+        s = 1
+        stop = min(size-y, size-x)
+        for i in range(s, stop):
+          for c in range(0, s):
+            if indata[y][x+c] == '#' and \
+              indata[y+c][x+s] == '#' and \
+              indata[y+s][x+s-c] == '#' and \
+              indata[y+s-c][x] == '#':
+                num_squares += 1
+                #print((y, x+c), (y+c, x+s), (y+s, x+s-c), (y+s-c, x))
+          s += 1
+  return num_squares
 
 full_or_not = '--full' not in sys.argv
 data = get_data(full_or_not)
